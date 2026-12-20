@@ -1,0 +1,58 @@
+# Internal planning documents (not for public repository)
+PLAN_PHYSICS_DIGITAL_TWIN_SYSID.md
+plan_de_arhitectur_i_execu_ie_physics_digital_twin_sysid.md
+
+# CMake & C++ build artifacts
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.exp
+
+# IDE & editor files
+.vscode/
+.idea/
+.vs/
+*.suo
+*.user
+*.sln
+*.vcxproj*
+compile_commands.json
+.cache/
+
+# MATLAB & Simulink generated files
+*.slxc
+slprj/
+*.mex*
+*.asv
+*.m~
+*.autosave
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
