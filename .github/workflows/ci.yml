@@ -1,0 +1,76 @@
+name: C++20 Build & Test CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.compiler }}, ${{ matrix.build_type }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: gcc
+            cc: gcc
+            cxx: g++
+            build_type: Release
+            sanitizers: "OFF"
+          - compiler: clang
+            cc: clang
+            cxx: clang++
+            build_type: Release
+            sanitizers: "OFF"
+          - compiler: gcc-sanitizers
+            cc: gcc
+            cxx: g++
+            build_type: Debug
+            sanitizers: "ON"
+
+    env:
+      CC: ${{ matrix.cc }}
+      CXX: ${{ matrix.cxx }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: |
+          cmake -S . -B build \
+            -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+            -DTWIN_BUILD_TESTS=ON \
+            -DTWIN_ENABLE_WARNINGS=ON \
+            -DTWIN_WARNINGS_AS_ERRORS=ON \
+            -DTWIN_ENABLE_SANITIZERS=${{ matrix.sanitizers }}
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Run CTest
+        run: ctest --test-dir build --output-on-failure
+
+  windows:
+    name: Windows (MSVC, Release)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: |
+          cmake -S . -B build `
+            -DTWIN_BUILD_TESTS=ON `
+            -DTWIN_ENABLE_WARNINGS=ON `
+            -DTWIN_WARNINGS_AS_ERRORS=ON
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Run CTest
+        run: ctest --test-dir build -C Release --output-on-failure
