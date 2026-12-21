@@ -5,6 +5,7 @@ plan_de_arhitectur_i_execu_ie_physics_digital_twin_sysid.md
 # CMake & C++ build artifacts
 build/
 out/
+results/
 cmake-build-*/
 CMakeFiles/
 CMakeCache.txt
