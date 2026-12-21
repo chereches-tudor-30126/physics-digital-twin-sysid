@@ -111,6 +111,16 @@ if(TWIN_ENABLE_SANITIZERS AND NOT MSVC)
 endif()
 
 # ------------------------------------------------------------------------------
+# CLI Benchmark Executable: twin_benchmark
+# ------------------------------------------------------------------------------
+add_executable(twin_benchmark cpp/src/main_twin_benchmark.cpp)
+target_link_libraries(twin_benchmark
+    PRIVATE
+        twin::core
+        twin_build_options
+)
+
+# ------------------------------------------------------------------------------
 # Unit Tests (GoogleTest + CTest)
 # ------------------------------------------------------------------------------
 if(TWIN_BUILD_TESTS)
@@ -148,4 +158,11 @@ if(TWIN_BUILD_TESTS)
     twin_add_test(test_ode23_solver cpp/tests/test_ode23_solver.cpp)
     twin_add_test(test_plants cpp/tests/test_plants.cpp)
     twin_add_test(test_chirp_analyzer cpp/tests/test_chirp_analyzer.cpp)
+    twin_add_test(test_sysid cpp/tests/test_sysid.cpp)
+
+    # End-to-end CLI benchmark smoke test writing CSV artifacts into build/benchmark_test_out
+    add_test(
+        NAME BenchmarkE2E.GeneratesAllCSVArtifacts
+        COMMAND twin_benchmark "${CMAKE_CURRENT_BINARY_DIR}/benchmark_test_out"
+    )
 endif()
