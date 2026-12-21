@@ -74,7 +74,9 @@ public:
         double c_f{1.0e-6};    ///< Capacitance [F]
     };
 
-    explicit SeriesRLCHighPass(Params params = {}) : params_(params) {
+    SeriesRLCHighPass() : SeriesRLCHighPass(Params{}) {}
+
+    explicit SeriesRLCHighPass(const Params& params) : params_(params) {
         detail::require_positive(params_.r_ohm, "r_ohm", "SeriesRLCHighPass");
         detail::require_positive(params_.l_h, "l_h", "SeriesRLCHighPass");
         detail::require_positive(params_.c_f, "c_f", "SeriesRLCHighPass");
@@ -183,7 +185,9 @@ public:
         double c2_f{10.0e-9};   ///< Shunt capacitor C2 [F]
     };
 
-    explicit SallenKeyLowPass(Params params = {}) : params_(params) {
+    SallenKeyLowPass() : SallenKeyLowPass(Params{}) {}
+
+    explicit SallenKeyLowPass(const Params& params) : params_(params) {
         detail::require_positive(params_.r1_ohm, "r1_ohm", "SallenKeyLowPass");
         detail::require_positive(params_.r2_ohm, "r2_ohm", "SallenKeyLowPass");
         detail::require_positive(params_.c1_f, "c1_f", "SallenKeyLowPass");
@@ -300,7 +304,9 @@ public:
         GainMode gain_mode{GainMode::OutputGain};
     };
 
-    explicit TwinTNotchFilter(Params params = {}) : params_(params) {
+    TwinTNotchFilter() : TwinTNotchFilter(Params{}) {}
+
+    explicit TwinTNotchFilter(const Params& params) : params_(params) {
         detail::require_positive(params_.r1_ohm, "r1_ohm", "TwinTNotchFilter");
         detail::require_positive(params_.r2_ohm, "r2_ohm", "TwinTNotchFilter");
         detail::require_positive(params_.r3_ohm, "r3_ohm", "TwinTNotchFilter");
@@ -542,7 +548,9 @@ public:
         double j_kg_m2{3.5e-4};          ///< Rotor moment of inertia J [kg*m^2]
     };
 
-    explicit DCMotorMIMO(Params params = {}) : params_(params) {
+    DCMotorMIMO() : DCMotorMIMO(Params{}) {}
+
+    explicit DCMotorMIMO(const Params& params) : params_(params) {
         detail::require_positive(params_.r_ohm, "r_ohm", "DCMotorMIMO");
         detail::require_positive(params_.l_h, "l_h", "DCMotorMIMO");
         detail::require_positive(params_.ke_v_s_per_rad, "ke_v_s_per_rad", "DCMotorMIMO");
@@ -623,7 +631,9 @@ public:
         FlowMode mode{FlowMode::Linearized};
     };
 
-    explicit CoupledTanksHydraulic(Params params = {}) : params_(params) {
+    CoupledTanksHydraulic() : CoupledTanksHydraulic(Params{}) {}
+
+    explicit CoupledTanksHydraulic(const Params& params) : params_(params) {
         detail::require_positive(params_.c1_m2, "c1_m2", "CoupledTanksHydraulic");
         detail::require_positive(params_.c2_m2, "c2_m2", "CoupledTanksHydraulic");
         detail::require_positive(params_.r1_h_per_m2, "r1_h_per_m2", "CoupledTanksHydraulic");
@@ -701,7 +711,9 @@ private:
 /// Convenience plant defaulting to linearized coupled tanks mode.
 class CoupledTanksLinear final : public CoupledTanksHydraulic {
 public:
-    explicit CoupledTanksLinear(Params params = {})
+    CoupledTanksLinear() : CoupledTanksLinear(Params{}) {}
+
+    explicit CoupledTanksLinear(const Params& params)
         : CoupledTanksHydraulic(with_mode(params, FlowMode::Linearized)) {}
 
 private:
@@ -714,7 +726,9 @@ private:
 /// Convenience plant defaulting to nonlinear Torricelli coupled tanks mode.
 class CoupledTanksNonlinear final : public CoupledTanksHydraulic {
 public:
-    explicit CoupledTanksNonlinear(Params params = {})
+    CoupledTanksNonlinear() : CoupledTanksNonlinear(Params{}) {}
+
+    explicit CoupledTanksNonlinear(const Params& params)
         : CoupledTanksHydraulic(with_mode(params, FlowMode::NonlinearTorricelli)) {}
 
 private:

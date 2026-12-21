@@ -94,7 +94,7 @@ TEST(PlantsTest, TwinTNotchHasCorrectedA33AndMatches1061HzNotchAndGain) {
 
     // Unstable ActiveFeedback (A >= 2.0) must be rejected
     fb_p.r4_ohm = 10000.0;  // A = 2.0
-    EXPECT_THROW((void)twin::TwinTNotchFilter(fb_p), std::invalid_argument);
+    EXPECT_THROW(static_cast<void>(twin::TwinTNotchFilter(fb_p)), std::invalid_argument);
 }
 
 TEST(PlantsTest, QuarterCarRLC4ReproducesTwoDOFResonancesAndAttenuation) {
