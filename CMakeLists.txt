@@ -146,4 +146,5 @@ if(TWIN_BUILD_TESTS)
 
     twin_add_test(test_types cpp/tests/test_types.cpp)
     twin_add_test(test_ode23_solver cpp/tests/test_ode23_solver.cpp)
+    twin_add_test(test_plants cpp/tests/test_plants.cpp)
 endif()
